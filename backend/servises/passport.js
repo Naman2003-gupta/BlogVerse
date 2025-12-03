@@ -4,12 +4,10 @@ const keys = require("../config/keys")
 const User = require('../models/User');
 
 passport.use(new GoogleStrategy({
-  clientID: keys.GOOGLE_CLIENT_ID,
-  clientSecret: keys.GOOGLE_CLIENT_SECRET,
-  callbackURL: "/auth/google/callback",
-  scope: ["profile", "email"]
-},
-  async (accessToken, refreshToken, profile, done) => {
+    clientID: process.env.GOOGLE_CLIENT_ID,
+    clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+    callbackURL: "/auth/google/callback"
+}, (accessToken, refreshToken, profile, done) => {
     try {
       User.findOne({ email: profile.emails[0].value }).then((user) => {
         if (user && user.picture == "https://res.cloudinary.com/dmhcnhtng/image/upload/v1643044376/avatars/default_pic_jeaybr.png") {
